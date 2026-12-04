@@ -13,7 +13,12 @@ irm https://github.com/totallynotdavid/windows-setup/releases/latest/download/se
 ```
 
 The command works once a release is published. Until then, build the script from
-a clone and run `.\dist\setup.ps1`.
+a clone and run it:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\dist\setup.ps1 -Wallpaper .\dist\wallpaper.jpg
+```
 
 The theme and wallpaper belong to the account that runs the script. Elevating
 with a different administrator account sets up that account instead.
