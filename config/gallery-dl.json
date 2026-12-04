@@ -1,0 +1,39 @@
+{
+  "extractor": {
+    "base-directory": "~/Downloads/gallery-dl/",
+    "instagram": {
+      "cookies": ["firefox"],
+      "include": "all",
+      "videos": true,
+      "sleep-request": 8.0,
+      "filename": "{date:%Y-%m-%d_%H-%M-%S}_{username}_{num}.{extension}",
+      "posts": {
+        "directory": ["instagram", "{username}", "Posts", "{date:%Y-%m-%d} ({post_shortcode}) - {description[:80]}"]
+      },
+      "reels": {
+        "directory": ["instagram", "{username}", "Reels", "{post_shortcode}"]
+      },
+      "stories": {
+        "directory": ["instagram", "{username}", "Stories", "{post_id}"]
+      },
+      "highlights": {
+        "directory": ["instagram", "{username}", "Highlights", "{post_id}"]
+      },
+      "tagged": {
+        "directory": ["instagram", "{tagged_username}", "Tagged", "{username}"]
+      },
+      "postprocessors": [
+        {"name": "metadata", "mode": "json", "directory": "Metadata"}
+      ]
+    },
+    "reddit": {
+      "parent-directory": true,
+      "videos": true,
+      "directory": ["reddit", "_u_{author}", "{subreddit}"],
+      "filename": "{subreddit}_{author}_{title[:80]}_{id}_{num}.{extension}",
+      "postprocessors": [
+        {"name": "metadata", "mode": "json", "directory": "Metadata"}
+      ]
+    }
+  }
+}

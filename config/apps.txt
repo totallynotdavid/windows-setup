@@ -1,0 +1,15 @@
+Git.Git
+Microsoft.PowerShell
+Microsoft.VisualStudioCode
+7zip.7zip
+Gyan.FFmpeg
+yt-dlp.yt-dlp
+mikf.gallery-dl
+aria2.aria2
+Rclone.Rclone
+ImageMagick.ImageMagick
+OBSProject.OBSStudio
+KDE.Krita
+clsid2.mpc-hc
+GnuPG.Gpg4win
+Mozilla.Firefox
