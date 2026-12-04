@@ -3,13 +3,13 @@ $WingetReleases = 'https://github.com/microsoft/winget-cli/releases'
 function Invoke-Winget {
     param([string[]]$Arguments)
 
-    & winget.exe @Arguments | Out-Host
+    Invoke-Native winget.exe $Arguments | Out-Host
     $LASTEXITCODE
 }
 
 function Get-WingetVersion {
     if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) { return $null }
-    [version]((& winget.exe --version) -replace '^v|-.*$')
+    [version]((Invoke-Native winget.exe '--version') -replace '^v|-.*$')
 }
 
 # The redirect of releases/latest names the tag. The GitHub API would also name

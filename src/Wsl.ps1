@@ -1,7 +1,7 @@
 function Invoke-Wsl {
     param([string[]]$Arguments)
 
-    & wsl.exe @Arguments | Out-Host
+    Invoke-Native wsl.exe $Arguments | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "wsl $($Arguments -join ' ') failed with exit code $LASTEXITCODE" }
 }
 
@@ -12,7 +12,7 @@ function Test-WslPlatform {
 function Test-Ubuntu {
     # wsl.exe writes UTF-16 unless told otherwise.
     $env:WSL_UTF8 = '1'
-    @(& wsl.exe --list --quiet) -contains 'Ubuntu'
+    @(Invoke-Native wsl.exe @('--list', '--quiet')) -contains 'Ubuntu'
 }
 
 # Two runs: the first enables the platform, which needs a reboot, and the second

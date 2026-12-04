@@ -1,6 +1,6 @@
 BeforeAll {
     $root = Split-Path $PSScriptRoot
-    foreach ($name in 'Winget', 'Apps', 'Debloat', 'Appearance', 'GalleryDl', 'Wsl', 'Main') {
+    foreach ($name in 'Native', 'Winget','Apps', 'Debloat', 'Appearance', 'GalleryDl', 'Wsl', 'Main') {
         . (Join-Path $root "src/$name.ps1")
     }
 
@@ -76,6 +76,16 @@ Describe 'Resolve-Choice' {
     It 'takes an empty answer as no' {
         Mock Read-Host { '' }
         Resolve-Choice @{} 'Wsl' 'Set up WSL?' | Should -BeFalse
+    }
+}
+
+Describe 'Invoke-Native' {
+    It 'survives a warning on stderr when the caller redirects every stream' {
+        $ErrorActionPreference = 'Stop'
+        $shell = (Get-Process -Id $PID).Path
+        { Invoke-Native $shell @('-NoProfile', '-Command', "[Console]::Error.WriteLine('warning'); exit 3") *>&1 } |
+            Should -Not -Throw
+        $LASTEXITCODE | Should -Be 3
     }
 }
 

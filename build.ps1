@@ -22,7 +22,7 @@ $parts = @(
     'param($Parameters, $Wallpaper)'
     '$ErrorActionPreference = ''Stop'''
     '$ProgressPreference = ''SilentlyContinue'''
-    foreach ($name in 'Winget', 'Apps', 'Debloat', 'Appearance', 'GalleryDl', 'Wsl', 'Main') {
+    foreach ($name in 'Native', 'Winget','Apps', 'Debloat', 'Appearance', 'GalleryDl', 'Wsl', 'Main') {
         Read-Source "src/$name.ps1"
     }
     "`$apps = $(ConvertTo-ArrayLiteral 'config/apps.txt')"
